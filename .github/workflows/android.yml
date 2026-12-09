@@ -11,6 +11,8 @@ jobs:
           java-version: 17
       - name: Accept licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+      - name: Install CMake
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "cmake;3.31.6" || true
       - name: Build AAR
         working-directory: examples/llama.android
         run: ./gradlew assembleRelease
