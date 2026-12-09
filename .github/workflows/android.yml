@@ -9,6 +9,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Accept licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
       - name: Build AAR
         working-directory: examples/llama.android
         run: ./gradlew assembleRelease
